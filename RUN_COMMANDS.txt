@@ -1,0 +1,88 @@
+HOUSE PRICE PREDICTION - HOW TO RUN (step by step)
+==================================================
+Run each command one by one, in order.
+Lines starting with # are notes, not commands.
+
+
+PART A - SET UP
+---------------
+1. Unzip house_price_project.zip, then open a terminal (Command Prompt / PowerShell / VS Code terminal)
+   inside the unzipped folder, or go to it with:
+   cd house_price_project
+
+2. Check that Python is installed (version 3.9 or higher):
+   python --version
+
+3. Create a virtual environment:
+   python -m venv myenv
+
+4. Activate the virtual environment:
+   # Windows:
+   myenv\Scripts\activate
+   # Mac / Linux:
+   source myenv/bin/activate
+
+5. Install all required libraries:
+   pip install -r requirements.txt
+
+
+PART B - TRAIN THE MODELS AND SEE RESULTS
+-----------------------------------------
+6. Run the project (cleans the data, trains all models, prints the results table, saves the charts):
+   python house_price_prediction.py
+   # It takes about 1 minute.
+   # Chart windows open one by one. Close each window to continue.
+   # To skip the windows and only save the charts into the plots folder:
+   #   Windows:      set HEADLESS=1
+   #                 python house_price_prediction.py
+   #   Mac / Linux:  HEADLESS=1 python house_price_prediction.py
+
+7. Check the output files that were created:
+   - plots/               (9 charts)
+   - model_comparison.csv (all models ranked by test RMSE)
+   - best_house_price_model.joblib (the saved best model)
+
+
+PART C - RUN THE WEB APP
+------------------------
+8. Start the web app:
+   streamlit run app.py
+
+9. Open this address in your browser (it usually opens by itself):
+   http://localhost:8501
+
+10. Stop the web app:
+    press Ctrl + C in the terminal
+
+11. Leave the virtual environment when you are done:
+    deactivate
+
+
+PART D - UPLOAD TO GITHUB (for your resume)
+-------------------------------------------
+# First create an empty repository on github.com (for example: house-price-prediction),
+# then replace YOUR_USERNAME below with your GitHub username.
+
+12. git init
+
+13. git add .
+
+14. git commit -m "House price prediction project"
+
+15. git branch -M main
+
+16. git remote add origin https://github.com/YOUR_USERNAME/house-price-prediction.git
+
+17. git push -u origin main
+
+# Tip: add a file named .gitignore containing the line  myenv/  so the virtual
+# environment folder is not uploaded.
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+- "python is not recognized": install Python from python.org and tick "Add Python to PATH",
+  or try  py  instead of  python
+- Model file / scikit-learn version error when running app.py: run step 6 again on your own
+  computer, then run step 8
+- Port already in use: streamlit run app.py --server.port 8502
